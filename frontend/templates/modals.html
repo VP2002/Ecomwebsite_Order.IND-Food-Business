@@ -1,0 +1,37 @@
+<!-- Login Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered"> <!-- ✅ Added this class -->
+    <form class="modal-content" method="POST" action="/login">
+      <div class="modal-header">
+        <h5 class="modal-title">Login</h5>
+      </div>
+      <div class="modal-body">
+        <input type="email" name="email" class="form-control mb-2" placeholder="Email" required>
+        <input type="password" name="password" class="form-control" placeholder="Password" required>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Login</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+  <!-- Register Modal -->
+  <div class="modal fade" id="registerModal" tabindex="-1">
+    <div class="modal-dialog">
+      <form class="modal-content" method="POST" action="/register">
+        <div class="modal-header">
+          <h5 class="modal-title">Register</h5>
+        </div>
+        <div class="modal-body">
+          <input type="email" name="email" class="form-control mb-2" placeholder="Email" required>
+          <input type="password" name="password" class="form-control mb-2" placeholder="Password" required>
+          <input type="password" name="confirm_password" class="form-control" placeholder="Confirm Password" required>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success">Register</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  

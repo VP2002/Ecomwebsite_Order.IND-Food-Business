@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block body %}
+
+<!-- ================= Hero Section  ================= -->
+<section class="hero-section bg-light py-5" style="margin-top: 100px;">
+  <div class="container">
+    <div class="hero-content d-flex align-items-center justify-content-between flex-wrap-reverse">
+      <!-- Left text -->
+      <div class="hero-text">
+        <p>Order Restaurant food, takeaway and groceries.</p>
+        <h1><strong>Feast Your Senses,</strong><br><span class="highlight text-warning">Fast and Fresh</span></h1>
+        <div class="search-bar d-flex mt-3">
+          <input type="text" class="form-control me-2" placeholder="Enter your area or pincode..." />
+          <button class="btn btn-warning">Search</button>
+        </div>
+        <a href="#popular" class="btn btn-danger mt-4">Browse Popular Restaurants</a>
+      </div>
+
+      <!-- Right side image carousel -->
+      <div class="hero-image-carousel rounded shadow">
+        <img id="carouselImage" src="{{ url_for('static', filename='images/slider1.jpg') }}" class="img-fluid rounded" alt="Delicious Food">
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ================= End Hero Section ================= -->
+
+
+<!-- Popular Restaurants -->
+<div class="container" id="popular" style="margin-top: 110px;">
+  <h2 class="mb-4">🔥 Popular Restaurants</h2>
+  <div class="row">
+    {% for restaurant in popular_restaurants %}
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 shadow">
+        <img src="{{ restaurant.image }}" class="card-img-top" alt="{{ restaurant.name }}">
+        <div class="card-body">
+          <h5 class="card-title">{{ restaurant.name }}</h5>
+          <p class="card-text">{{ restaurant.description }}</p>
+          <a href="/restaurant/{{ restaurant.id }}" class="btn btn-success">View Menu</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- All Restaurants -->
+<div class="container mt-5">
+  <h2 class="mb-4">🏪 All Restaurants</h2>
+  <div class="row">
+    {% for restaurant in all_restaurants %}
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 shadow">
+        <img src="{{ restaurant.image }}" class="card-img-top" alt="{{ restaurant.name }}">
+        <div class="card-body">
+          <h5 class="card-title">{{ restaurant.name }}</h5>
+          <p class="card-text">{{ restaurant.description }}</p>
+          <a href="/restaurant/{{ restaurant.id }}" class="btn btn-success">View Menu</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Trending Offers -->
+<div class="container mt-5">
+  <h2 class="mb-4">🔥 Trending Offers</h2>
+  <div class="row">
+    {% for offer in trending_offers %}
+    <div class="col-md-6 col-lg-4 mb-4">
+      <div class="card shadow-sm h-100">
+        <img src="{{ offer.image }}" class="card-img-top" alt="{{ offer.title }}">
+        <div class="card-body">
+          <h5 class="card-title">{{ offer.title }}</h5>
+          <p class="card-text">{{ offer.description }}</p>
+          <a href="{{ offer.link }}" class="btn btn-success">Avail Offer</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+
+
+
+<script>
+  const imageList = [
+    "{{ url_for('static', filename='images/slider1.jpg') }}",
+    "{{ url_for('static', filename='images/slider2.jpg') }}",
+    "{{ url_for('static', filename='images/slider3.jpg') }}",
+    "{{ url_for('static', filename='images/slider4.jpg') }}"
+  ];
+
+  let currentImage = 0;
+  const carousel = document.getElementById('carouselImage');
+
+  setInterval(() => {
+    currentImage = (currentImage + 1) % imageList.length;
+    carousel.src = imageList[currentImage];
+  }, 5000); // Change every 5 seconds
+</script>
+
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+{% endblock %}

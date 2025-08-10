@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="container mt-5 text-center">
+  <div class="card shadow-lg p-4 mx-auto" style="max-width:600px;">
+    <h2 class="text-success mb-4">✅ Thank you for your order!</h2>
+    <p>Order ID: <strong>#{{ order.id }}</strong></p>
+    <p>Placed on: {{ order.timestamp.strftime('%d %b %Y %H:%M') }}</p>
+    <p>Delivery Address:<br>{{ order.address }}</p>
+    <hr>
+    <h5>Order Details:</h5>
+    <ul class="list-group mb-3">
+      {% for item in items %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        {{ item.quantity }} × {{ item.menu_item.name }} @ ₹{{ item.price }}
+        <span>₹{{ item.quantity * item.price }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <h5>Total Paid: ₹{{ "%.2f"|format(total * 1.18) }}</h5>
+
+    <div class="d-grid gap-2 mt-4">
+      <form method="POST" action="{{ url_for('cart.cancel_order', order_id=order.id) }}">
+        <button class="btn btn-outline-danger">❌ Cancel Order</button>
+      </form>
+      <a href="/" class="btn btn-primary">🍽️ Browse More Restaurants</a>
+      <button onclick="startTracking()" class="btn btn-outline-success">🚀 Track Order</button>
+    </div>
+  </div>
+
+  <!-- 🚚 Tracking Map Container -->
+  <div id="tracking-map-container" style="display: none; margin-top: 30px;">
+    <h4 class="mb-3">📍 Live Order Tracking</h4>
+    <div id="map" style="height: 400px;"></div>
+  </div>
+</div>
+
+<!-- 🗺️ Leaflet CSS + JS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+function startTracking() {
+  const container = document.getElementById('tracking-map-container');
+  container.style.display = 'block';
+
+  const map = L.map('map').setView([19.0760, 72.8777], 13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+  const marker = L.marker([19.0760, 72.8777]).addTo(map);
+
+  const evt = new EventSource("/track/stream/{{ order.id }}");
+  evt.onmessage = (e) => {
+    const gps = JSON.parse(e.data);
+    const latlng = [gps.lat, gps.lng];
+    marker.setLatLng(latlng).bindPopup(`Point #${gps.sequence}`).openPopup();
+    map.setView(latlng, 15);
+  };
+
+  container.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% endblock %}

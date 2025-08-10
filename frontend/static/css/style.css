@@ -1,0 +1,810 @@
+/* =======================
+   🌐 GLOBAL STYLES
+======================= */
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Adjust overall spacing to fit Promo + Navbar height */
+body {
+  padding-top: 8.5rem; /* ~2.5rem (Promo) + ~6rem (Navbar) */
+}
+
+/* =======================
+   🎯 PROMO STRIP STYLING
+======================= */
+.promo-strip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  background-color: #fff7e6;
+  color: #8a4b00;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border-bottom: 1px solid #ffd580;
+  z-index: 1050;
+  padding: 0.5rem 1rem;
+}
+
+.promo-strip a {
+  color: #8a4b00;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.promo-strip a:hover {
+  text-decoration: none;
+  color: #663300;
+}
+
+/* =======================
+   🔝 NAVBAR STYLING START
+======================= */
+
+/* Navbar Wrapper */
+.custom-navbar {
+  position: fixed;
+  top: 2.5rem; /* below promo strip */
+  left: 0;
+  width: 100%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  z-index: 1040;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+/* 🔗 Logo */
+.custom-navbar .logo {
+  height: 80px;
+}
+
+/* 🔗 Navigation Links */
+.custom-navbar .nav-center a {
+  font-weight: 500;
+  color: #333;
+  margin: 0 0.75rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.custom-navbar .nav-center a:hover {
+  color: #fd7e14;
+}
+
+/* 🔘 Login / Signup Buttons */
+.custom-navbar .nav-right .btn-login-black {
+  background-color: #000;
+  color: #fff;
+  border: none;
+  padding: 0.4rem 1rem;
+  font-weight: 500;
+}
+
+.custom-navbar .nav-right .btn-login-black:hover {
+  background-color: #333;
+}
+
+.custom-navbar .nav-right .btn-success {
+  font-weight: 500;
+  padding: 0.4rem 1rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .custom-navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+  }
+
+  .custom-navbar .nav-center {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .custom-navbar .nav-right {
+    margin-top: 1rem;
+    width: 100%;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+}
+
+/* =======================
+   🔝 NAVBAR STYLING END
+======================= */
+
+
+/* =======================
+   🏠 HERO SECTION 
+   CSS for Home.html Hero Section START
+======================= */
+.hero-section {
+  background-color: #f8f9fa;
+  padding-top: 80px;
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap-reverse;
+}
+
+.hero-text {
+  max-width: 600px;
+}
+
+.hero-text p {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero-text h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  line-height: 1.3;
+}
+
+.hero-text .highlight {
+  color: #ffc107;
+}
+
+.search-bar input[type="text"] {
+  width: 70%;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 0.25rem;
+}
+
+.search-bar button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  background-color: #ffc107;
+  color: #000;
+  border-radius: 0.25rem;
+}
+/* === 🍕 Hero Carousel Box Start === */
+.hero-image-carousel {
+  width: 50%;
+  max-height: 360px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 4px solid #28a745;
+  padding: 5px;
+  background-color: #f8f9fa;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.hero-image-carousel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.8s ease-in-out;
+}
+/* === 🍕 Hero Carousel Box End === */
+
+/* =======================
+   CSS for Home.html Hero Section END
+======================= */
+
+
+/* =======================
+   📦 POPULAR SECTION
+   CSS for Home.html Popular Restaurants START
+======================= */
+
+.popular-section {
+  margin-top: 120px; /* 🔻 Push section down from hero */
+}
+
+#popular h2 {
+  font-weight: 700;
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 1.5rem;
+}
+
+#popular .card {
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+#popular .card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+#popular .card-img-top {
+  height: 240px;
+  object-fit: cover;
+}
+
+#popular .card-title {
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+#popular .card-text {
+  font-size: 0.95rem;
+  color: #666;
+}
+
+/* =======================
+   CSS for Home.html Popular Restaurants END
+======================= */
+
+
+/* =======================
+   🍽 ALL RESTAURANTS
+   CSS for Home.html All Restaurants START
+======================= */
+
+.container h2 {
+  margin-top: 4rem;
+  font-weight: 700;
+  font-size: 2rem;
+  color: #333;
+}
+
+.card-img-top {
+  height: 240px;
+  object-fit: cover;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+}
+
+.card-body .btn {
+  margin-top: 1rem;
+}
+
+/* Improve All Restaurant Cards Similar to Popular */
+.card.h-100.shadow {
+  border: none;
+  border-radius: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card.h-100.shadow:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* =======================
+   CSS for Home.html All Restaurants END
+======================= */
+
+
+
+/* =======================
+   🔥 TRENDING OFFERS
+   CSS for Home.html Trending Offers START
+======================= */
+#trending-offers {
+  margin-top: 8rem;
+}
+
+#trending-offers h2 {
+  font-weight: 600;
+}
+
+#trending-offers .card {
+  transition: box-shadow 0.3s ease;
+}
+
+#trending-offers .card:hover {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+#trending-offers .card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+/* =======================
+   CSS for Home.html Trending Offers END
+======================= */
+
+
+/* =======================
+   🔻 FOOTER
+   CSS for Base Footer START
+======================= */
+footer {
+  background-color: #212529;
+  color: #ffffff;
+  padding: 3rem 1rem;
+}
+
+footer h5 {
+  color: #f8f9fa;
+}
+
+footer a {
+  color: #adb5bd;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+/* =======================
+   CSS for Base Footer END
+======================= */
+
+
+/* =======================
+   📱 RESPONSIVE ADJUSTMENTS
+======================= */
+@media (max-width: 768px) {
+  .hero-text h1 {
+    font-size: 2rem;
+  }
+
+  .hero-image img {
+    max-width: 100%;
+    margin-top: 2rem;
+  }
+
+  .search-bar input[type="text"] {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+
+  .search-bar {
+    flex-direction: column;
+  }
+
+  .hero-section {
+    padding: 4em 1.5em;
+  }
+}
+
+/* ===== 🍽️ Menu Page Styling Start ===== */
+
+/* Header image card */
+.card.bg-dark.text-white {
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card.bg-dark.text-white img {
+  height: 320px;
+  object-fit: cover;
+  opacity: 0.85;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.card.bg-dark.text-white:hover img {
+  opacity: 0.75;
+}
+
+/* === 🧾 Restaurant Header Overlay === */
+.card-img-overlay {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 2.5rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent); /* Darker background for contrast */
+  border-radius: 0 0 18px 18px;
+}
+
+.card-img-overlay h2 {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #ffffff !important;     /* Force strong white */
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6); /* Better visibility */
+  margin-bottom: 0.5rem;
+}
+
+.card-img-overlay p {
+  font-size: 1rem;
+  color: #ffffff !important;     /* Force white */
+  opacity: 0.95;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* === 🍲 Menu Cards === */
+.card.shadow-sm {
+  border: none;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-color: #ffffff;
+}
+
+.card.shadow-sm:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* Card Image */
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+}
+
+/* Card Body */
+.card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+}
+
+/* Dish Title */
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* Dish Price */
+.card-text {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #000000;
+}
+
+/* === ➕ Quantity Controls === */
+.btn-outline-secondary {
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1;
+  text-align: center;
+  transition: background-color 0.2s ease;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #e2e6ea;
+}
+
+/* Quantity Input */
+.qty-input {
+  border-radius: 6px;
+  font-weight: bold;
+  border: 1px solid #ced4da;
+}
+
+/* === 🛒 Add to Cart Button === */
+.btn-success {
+  background-color: #28a745;
+  width: 120px;
+  border-color: #28a745;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.5rem 0;
+  transition: background-color 0.2s ease;
+}
+
+.btn-success:hover {
+  background-color: #218838;
+  border-color: #1e7e34;
+}
+
+/* === 📱 Responsive Styles === */
+@media (max-width: 768px) {
+  .card-img-overlay {
+    padding: 1rem;
+  }
+
+  .card-img-top {
+    height: 160px;
+  }
+
+  .card.shadow-sm {
+    margin-bottom: 1.2rem;
+  }
+
+  .card-img-overlay h2 {
+    font-size: 1.6rem;
+  }
+
+  .card-img-overlay p {
+    font-size: 0.9rem;
+  }
+}
+
+/* ===== 🍽️ Menu Page Styling End ===== */
+
+
+
+/* ==================== 🛒 CART PAGE STYLING START ==================== */
+
+/* Card Shadows and Borders */
+.card {
+  border-radius: 16px;
+  border: none;
+  transition: all 0.3s ease-in-out;
+}
+
+.card:hover {
+  transform: scale(1.01);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Section Titles */
+.container h2 {
+  font-weight: 700;
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* Item Block */
+.card-body .d-flex {
+  background: #f9f9f9;
+  padding: 12px 16px;
+  border-radius: 10px;
+  transition: all 0.25s ease-in-out;
+}
+
+.card-body .d-flex:hover {
+  background: #e9f7ef;
+}
+
+/* Remove Button */
+.btn-outline-danger {
+  border-radius: 50px;
+  font-weight: 500;
+  padding: 5px 14px;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.btn-outline-danger:hover {
+  background-color: #e74c3c;
+  color: #fff;
+}
+
+/* Empty Cart Styling */
+.text-center h5 {
+  font-size: 20px;
+  color: #7f8c8d;
+}
+
+.text-center img {
+  margin-top: 20px;
+  max-width: 100%;
+  border: 4px solid #eee;
+  border-radius: 20px;
+}
+
+/* Order Summary Header */
+.card-title {
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: #2d3436;
+}
+
+/* Price Details */
+.card-body p {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.card-body hr {
+  border-top: 2px dashed #ccc;
+}
+
+/* Final Total */
+.fw-bold {
+  font-size: 18px;
+  color: #2d3436;
+}
+
+/* Address & Payment */
+.form-label {
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+textarea.form-control,
+select.form-select {
+  border-radius: 10px;
+  border: 1px solid #ced4da;
+  padding: 10px;
+}
+
+/* Place Order Button */
+.btn-primary {
+  background-color: #28a745;
+  border-color: #28a745;
+  font-weight: 600;
+  font-size: 16px;
+  border-radius: 12px;
+  transition: 0.3s ease-in-out;
+}
+
+.btn-primary:hover {
+  background-color: #218838;
+  border-color: #1e7e34;
+}
+
+/* Disabled Button */
+.btn-secondary[disabled] {
+  background-color: #ccc;
+  border-color: #ccc;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+  .container h2 {
+    font-size: 1.6rem;
+  }
+
+  .card-body .d-flex {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start !important;
+  }
+
+  .btn {
+    font-size: 14px;
+  }
+}
+
+/* ==================== 🛒 CART PAGE STYLING END ==================== */
+
+/* ==================== ✅ ORDER SUCCESS PAGE START ==================== */
+
+/* Main Success Card */
+.order-success-card {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+/* Success Heading */
+.order-success-card h2 {
+  color: #28a745;
+  font-weight: 700;
+  font-size: 26px;
+  margin-bottom: 15px;
+}
+
+/* Order Meta Info */
+.order-success-card p {
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: #2d3436;
+}
+
+/* Divider */
+.order-success-card hr {
+  border-top: 2px dashed #ccc;
+  margin: 20px 0;
+}
+
+/* Order Detail Title */
+.order-success-card h5 {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+/* Item List */
+.order-success-card ul.list-group {
+  margin-top: 15px;
+  text-align: left;
+}
+
+.order-success-card .list-group-item {
+  border: none;
+  background: #f8f9fa;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+/* Total Paid */
+.order-success-card h5:last-of-type {
+  font-size: 18px;
+  color: #27ae60;
+  margin-top: 20px;
+}
+
+/* Action Buttons */
+.order-success-card .btn {
+  padding: 10px 18px;
+  font-weight: 600;
+  border-radius: 12px;
+  font-size: 15px;
+  transition: all 0.2s ease-in-out;
+}
+
+.order-success-card .btn-outline-danger:hover {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.order-success-card .btn-outline-success:hover {
+  background-color: #2ecc71;
+  color: white;
+}
+
+.order-success-card .btn-primary {
+  background-color: #ff7f00;
+  border: none;
+}
+
+.order-success-card .btn-primary:hover {
+  background-color: #e67e22;
+}
+
+/* Tracking Map Section */
+#tracking-map-container {
+  margin-top: 40px;
+  padding: 20px;
+  background-color: #f1f2f6;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Map Styling */
+#map {
+  height: 400px;
+  border-radius: 12px;
+  border: 2px solid #ccc;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .order-success-card {
+    padding: 20px;
+  }
+
+  .order-success-card h2 {
+    font-size: 22px;
+  }
+
+  .order-success-card .btn {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  #tracking-map-container {
+    padding: 16px;
+  }
+}
+
+/* ==================== ✅ ORDER SUCCESS PAGE END ==================== */
